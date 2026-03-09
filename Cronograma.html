@@ -1,0 +1,1135 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cronograma · Polícia Penal RS 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0a0f1e;
+    --navy2: #111827;
+    --navy3: #1a2235;
+    --steel: #1e3a5f;
+    --gold: #c9a84c;
+    --gold2: #e8c96e;
+    --amber: #f59e0b;
+    --red: #dc2626;
+    --green: #16a34a;
+    --blue: #3b82f6;
+    --teal: #0d9488;
+    --purple: #7c3aed;
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+    --border: rgba(201,168,76,0.2);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--navy);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Background texture */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: 
+      radial-gradient(ellipse 80% 50% at 20% 10%, rgba(30,58,95,0.4) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 40% at 80% 80%, rgba(201,168,76,0.06) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 40px 24px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* HEADER */
+  header {
+    text-align: center;
+    margin-bottom: 48px;
+    animation: fadeDown 0.6s ease both;
+  }
+
+  .badge {
+    display: inline-block;
+    background: rgba(201,168,76,0.12);
+    border: 1px solid var(--border);
+    color: var(--gold);
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 6px 16px;
+    border-radius: 2px;
+    margin-bottom: 16px;
+  }
+
+  h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(48px, 8vw, 88px);
+    letter-spacing: 3px;
+    line-height: 0.95;
+    color: var(--text);
+    margin-bottom: 8px;
+  }
+
+  h1 span {
+    color: var(--gold);
+  }
+
+  .subtitle {
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 300;
+    letter-spacing: 0.5px;
+    margin-top: 12px;
+  }
+
+  /* AVISO */
+  .notice {
+    background: rgba(245,158,11,0.08);
+    border: 1px solid rgba(245,158,11,0.3);
+    border-left: 3px solid var(--amber);
+    border-radius: 4px;
+    padding: 14px 18px;
+    margin-bottom: 40px;
+    font-size: 13px;
+    color: #fcd34d;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    animation: fadeDown 0.6s 0.1s ease both;
+  }
+
+  .notice strong { color: var(--amber); }
+
+  /* STATS BAR */
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-bottom: 40px;
+    animation: fadeDown 0.6s 0.15s ease both;
+  }
+
+  .stat-card {
+    background: var(--navy2);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 16px 20px;
+    text-align: center;
+  }
+
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 36px;
+    color: var(--gold);
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-size: 11px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-top: 4px;
+  }
+
+  /* LEGEND */
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 36px;
+    animation: fadeDown 0.6s 0.2s ease both;
+  }
+
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 2px;
+    flex-shrink: 0;
+  }
+
+  /* MONTH SECTION */
+  .month-section {
+    margin-bottom: 40px;
+    animation: fadeUp 0.5s ease both;
+  }
+
+  .month-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 32px;
+    letter-spacing: 2px;
+    color: var(--gold);
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+  }
+
+  .month-title small {
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    color: var(--muted);
+    letter-spacing: 1px;
+  }
+
+  /* WEEK CARDS */
+  .week-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .week-card {
+    background: var(--navy2);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 8px;
+    overflow: hidden;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+
+  .week-card:hover {
+    border-color: rgba(201,168,76,0.3);
+    transform: translateX(3px);
+  }
+
+  .week-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 20px;
+    background: var(--navy3);
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+  }
+
+  .week-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    color: var(--gold);
+    min-width: 80px;
+  }
+
+  .week-dates {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.5px;
+  }
+
+  .week-hours {
+    margin-left: auto;
+    font-size: 12px;
+    color: var(--muted);
+    background: rgba(255,255,255,0.04);
+    padding: 4px 10px;
+    border-radius: 3px;
+    font-family: 'DM Mono', monospace;
+  }
+
+  .week-body {
+    padding: 14px 20px;
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 8px;
+  }
+
+  .day-cell {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .day-name {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--muted);
+    font-weight: 500;
+    padding-bottom: 3px;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    margin-bottom: 2px;
+  }
+
+  .day-name.reduced { color: var(--amber); }
+
+  .subject-tag {
+    font-size: 10px;
+    padding: 4px 7px;
+    border-radius: 3px;
+    line-height: 1.3;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .subject-tag .dur {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    opacity: 0.7;
+    margin-left: auto;
+  }
+
+  /* Subject colors */
+  .lp    { background: rgba(59,130,246,0.15); color: #93c5fd; border-left: 2px solid #3b82f6; }
+  .rl    { background: rgba(124,58,237,0.15); color: #c4b5fd; border-left: 2px solid #7c3aed; }
+  .inf   { background: rgba(13,148,136,0.15); color: #5eead4; border-left: 2px solid #0d9488; }
+  .dir   { background: rgba(220,38,38,0.15);  color: #fca5a5; border-left: 2px solid #dc2626; }
+  .leg   { background: rgba(201,168,76,0.15); color: #fde68a; border-left: 2px solid #c9a84c; }
+  .cg    { background: rgba(22,163,74,0.15);  color: #86efac; border-left: 2px solid #16a34a; }
+  .rev   { background: rgba(148,163,184,0.1); color: #cbd5e1; border-left: 2px solid #64748b; font-style: italic; }
+  .sim   { background: rgba(245,158,11,0.15); color: #fcd34d; border-left: 2px solid #f59e0b; }
+  .off   { background: transparent; color: var(--muted); font-style: italic; font-size: 10px; }
+
+  /* DISCIPLINAS TABLE */
+  .disc-section {
+    margin-top: 48px;
+    animation: fadeUp 0.5s 0.3s ease both;
+  }
+
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 26px;
+    letter-spacing: 2px;
+    color: var(--text);
+    margin-bottom: 20px;
+  }
+
+  .disc-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 14px;
+  }
+
+  .disc-card {
+    background: var(--navy2);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 8px;
+    padding: 18px 20px;
+  }
+
+  .disc-card-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  .disc-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+    flex-shrink: 0;
+  }
+
+  .disc-name {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  .disc-qs {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+  }
+
+  .disc-topics {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .disc-topics li {
+    font-size: 12px;
+    color: #94a3b8;
+    padding-left: 12px;
+    position: relative;
+  }
+
+  .disc-topics li::before {
+    content: '›';
+    position: absolute;
+    left: 0;
+    color: var(--gold);
+  }
+
+  /* DICAS */
+  .tips {
+    margin-top: 40px;
+    background: var(--navy2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 24px 28px;
+    animation: fadeUp 0.5s 0.4s ease both;
+  }
+
+  .tips h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    letter-spacing: 1.5px;
+    color: var(--gold);
+    margin-bottom: 16px;
+  }
+
+  .tips-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+
+  .tip-item {
+    display: flex;
+    gap: 10px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .tip-item .tip-icon {
+    font-size: 16px;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  footer {
+    text-align: center;
+    margin-top: 56px;
+    padding-top: 24px;
+    border-top: 1px solid rgba(255,255,255,0.06);
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: rgba(148,163,184,0.4);
+    letter-spacing: 1px;
+  }
+
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @media (max-width: 768px) {
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    .week-body { grid-template-columns: repeat(4, 1fr); }
+    .tips-grid { grid-template-columns: 1fr; }
+  }
+
+  @media (max-width: 500px) {
+    .week-body { grid-template-columns: 1fr 1fr; }
+    .stats { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- HEADER -->
+  <header>
+    <div class="badge">Concurso Polícia Penal RS · Banca Fundatec · 2026</div>
+    <h1>CRONOGRAMA<br><span>DE ESTUDOS</span></h1>
+    <p class="subtitle">Março → Maio 2026 · 4–5h/dia · Seg/Qua: 3h · Baseado no perfil da banca Fundatec</p>
+  </header>
+
+  <!-- AVISO -->
+  <div class="notice">
+    <span>⚠</span>
+    <div>
+      <strong>Edital não publicado ainda.</strong> Este cronograma usa as disciplinas do último concurso (2022, Fundatec), que é o melhor parâmetro disponível. <strong>Ajuste as matérias assim que o edital oficial for publicado</strong> — previsto para março de 2026. A prova está estimada para maio.
+    </div>
+  </div>
+
+  <!-- STATS -->
+  <div class="stats">
+    <div class="stat-card">
+      <div class="stat-num">12</div>
+      <div class="stat-label">Semanas de estudo</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">80</div>
+      <div class="stat-label">Questões na prova</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">~250h</div>
+      <div class="stat-label">Total estimado</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">6</div>
+      <div class="stat-label">Disciplinas</div>
+    </div>
+  </div>
+
+  <!-- LEGEND -->
+  <div class="legend">
+    <div class="legend-item"><div class="dot" style="background:#3b82f6"></div> Língua Portuguesa (20q)</div>
+    <div class="legend-item"><div class="dot" style="background:#7c3aed"></div> Raciocínio Lógico (10q)</div>
+    <div class="legend-item"><div class="dot" style="background:#0d9488"></div> Informática (10q)</div>
+    <div class="legend-item"><div class="dot" style="background:#dc2626"></div> Direito (20q)</div>
+    <div class="legend-item"><div class="dot" style="background:#c9a84c"></div> Legislação Específica (10q)</div>
+    <div class="legend-item"><div class="dot" style="background:#16a34a"></div> Conhecimentos Gerais (10q)</div>
+    <div class="legend-item"><div class="dot" style="background:#64748b"></div> Revisão</div>
+    <div class="legend-item"><div class="dot" style="background:#f59e0b"></div> Simulado</div>
+  </div>
+
+  <!-- ==================== MARÇO ==================== -->
+  <div class="month-section">
+    <div class="month-title">Março <small>FASE 1 · FUNDAÇÃO</small></div>
+    <div class="week-grid">
+
+      <!-- SEMANA 1 -->
+      <div class="week-card">
+        <div class="week-header">
+          <div class="week-num">SEM 1</div>
+          <div class="week-dates">09 – 15 Mar</div>
+          <div class="week-hours">~30h</div>
+        </div>
+        <div class="week-body">
+          <div class="day-cell">
+            <div class="day-name">DOM</div>
+            <div class="subject-tag lp">LP — Interpretação de Texto <span class="dur">2h</span></div>
+            <div class="subject-tag lp">LP — Ortografia <span class="dur">2h</span></div>
+          </div>
+          <div class="day-cell">
+            <div class="day-name reduced">SEG ↓3h</div>
+            <div class="subject-tag lp">LP — Semântica <span class="dur">1.5h</span></div>
+            <div class="subject-tag rl">RL — Prop. Lógica <span class="dur">1.5h</span></div>
+          </div>
+          <div class="day-cell">
+            <div class="day-name">TER</div>
+            <div class="subject-tag rl">RL — Tabela-verdade <span class="dur">2.5h</span></div>
+            <div class="subject-tag inf">Info — Conceitos Básicos <span class="dur">2h</span></div>
+          </div>
+          <div class="day-cell">
+            <div class="day-name reduced">QUA ↓3h</div>
+            <div class="subject-tag inf">Info — Windows / Office <span class="dur">1.5h</span></div>
+            <div class="subject-tag dir">Dir. Const. — Fundamentos <span class="dur">1.5h</span></div>
+          </div>
+          <div class="day-cell">
+            <div class="day-name">QUI</div>
+            <div class="subject-tag dir">Dir. Const. — Direitos Fund. <span class="dur">2.5h</span></div>
+            <div class="subject-tag dir">Dir. Const. — Org. Estado <span class="dur">2h</span></div>
+          </div>
+          <div class="day-cell">
+            <div class="day-name">SEX</div>
+            <div class="subject-tag leg">LEP — Arts. 1–50 <span class="dur">2.5h</span></div>
+            <div class="subject-tag leg">LEP — Arts. 51–100 <span class="dur">2h</span></div>
+          </div>
+          <div class="day-cell">
+            <div class="day-name">SÁB</div>
+            <div class="subject-tag rev">Revisão Geral <span class="dur">2h</span></div>
+            <div class="subject-tag cg">Atualidades RS/BR <span class="dur">2h</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SEMANA 2 -->
+      <div class="week-card">
+        <div class="week-header">
+          <div class="week-num">SEM 2</div>
+          <div class="week-dates">16 – 22 Mar</div>
+          <div class="week-hours">~30h</div>
+        </div>
+        <div class="week-body">
+          <div class="day-cell">
+            <div class="day-name">DOM</div>
+            <div class="subject-tag lp">LP — Morfologia <span class="dur">2h</span></div>
+            <div class="subject-tag lp">LP — Classes gramaticais <span class="dur">2h</span></div>
+          </div>
+          <div class="day-cell">
+            <div class="day-name reduced">SEG ↓3h</div>
+            <div class="subject-tag lp">LP — Sintaxe I <span class="dur">1.5h</span></div>
+            <div class="subject-tag rl">RL — Silogismo <span class="dur">1.5h</span></div>
+          </div>
+          <div class="day-cell">
+            <div class="day-name">TER</div>
+            <div class="subject-tag rl">RL — Raciocínio Quantitativo <span class="dur">2.5h</span></div>
+            <div class="subject-tag inf">Info — Internet / E-mail <span class="dur">2h</span></div>
+          </div>
+          <div class="day-cell">
+            <div class="day-name reduced">QUA ↓3h</div>
+            <div class="subject-tag inf">Info — Segurança Digital <span class="dur">1.5h</span></div>
+            <div class="subject-tag dir">Dir. Penal — Princípios <span class="dur">1.5h</span></div>
+          </div>
+          <div class="day-cell">
+            <div class="day-name">QUI</div>
+            <div class="subject-tag dir">Dir. Penal — Fato típico <span class="dur">2.5h</span></div>
+            <div class="subject-tag dir">Dir. Penal — Punibilidade <span class="dur">2h</span></div>
+          </div>
+          <div class="day-cell">
+            <div class="day-name">SEX</div>
+            <div class="subject-tag leg">LEP — Arts. 100–180 <span class="dur">2.5h</span></div>
+            <div class="subject-tag leg">Reg. Disciplinar Pen. RS <span class="dur">2h</span></div>
+          </div>
+          <div class="day-cell">
+            <div class="day-name">SÁB</div>
+            <div class="subject-tag rev">Revisão + Questões <span class="dur">2h</span></div>
+            <div class="subject-tag cg">Geog. e Hist. RS <span class="dur">2h</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SEMANA 3 -->
+      <div class="week-card">
+        <div class="week-header">
+          <div class="week-num">SEM 3</div>
+          <div class="week-dates">23 – 29 Mar</div>
+          <div class="week-hours">~30h</div>
+        </div>
+        <div class="week-body">
+          <div class="day-cell">
+            <div class="day-name">DOM</div>
+            <div class="subject-tag lp">LP — Sintaxe II <span class="dur">2h</span></div>
+            <div class="subject-tag lp">LP — Redação oficial <span class="dur">2h</span></div>
+          </div>
+          <div class="day-cell">
+            <div class="day-name reduced">SEG ↓3h</div>
+            <div class="subject-tag rl">RL — Sequências <span class="dur">1.5h</span></div>
+            <div class="subject-tag rl">RL — Exercícios <span class="dur">1.5h</span></div>
+          </div>
+          <div class="day-cell">
+            <div class="day-name">TER</div>
+            <div class="subject-tag inf">Info — Excel / Planilhas <span class="dur">2.5h</span></div>
+            <div class="subject-tag inf">Info — Questões Fundatec <span class="dur">2h</span></div>
+          </div>
+          <div class="day-cell">
+            <div class="day-name reduced">QUA ↓3h</div>
+            <div class="subject-tag dir">Dir. Penal — Crimes p/ PP <span class="dur">1.5h</span></div>
+            <div class="subject-tag dir">CP — Crimes em Espécie <span class="dur">1.5h</span></div>
+          </div>
+          <div class="day-cell">
+            <div class="day-name">QUI</div>
+            <div class="subject-tag dir">Dir. Proc. Penal — Inquérito <span class="dur">2.5h</span></div>
+            <div class="subject-tag dir">CPP — Ação Penal <span class="dur">2h</span></div>
+          </div>
+          <div class="day-cell">
+            <div class="day-name">SEX</div>
+            <div class="subject-tag leg">Const. RS — Seg. Pública <span class="dur">2h</span></div>
+            <div class="subject-tag leg">Direitos Humanos <span class="dur">2.5h</span></div>
+          </div>
+          <div class="day-cell">
+            <div class="day-name">SÁB</div>
+            <div class="subject-tag sim">🎯 Simulado Semana 3 <span class="dur">3h</span></div>
+            <div class="subject-tag rev">Correção + Análise <span class="dur">1h</span></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ==================== ABRIL ==================== -->
+  <div class="month-section">
+    <div class="month-title">Abril <small>FASE 2 · APROFUNDAMENTO</small></div>
+    <div class="week-grid">
+
+      <!-- SEMANA 4 -->
+      <div class="week-card">
+        <div class="week-header">
+          <div class="week-num">SEM 4</div>
+          <div class="week-dates">30 Mar – 05 Abr</div>
+          <div class="week-hours">~30h</div>
+        </div>
+        <div class="week-body">
+          <div class="day-cell">
+            <div class="day-name">DOM</div>
+            <div class="subject-tag lp">LP — Pronomes e Crase <span class="dur">2h</span></div>
+            <div class="subject-tag lp">LP — Pontuação <span class="dur">2h</span></div>
+          </div>
+          <div class="day-cell">
+            <div class="day-name reduced">SEG ↓3h</div>
+            <div class="subject-tag rl">RL — Proporção/Razão <span class="dur">1.5h</span></div>
+            <div class="subject-tag rl">RL — Porcentagem <span class="dur">1.5h</span></div>
+          </div>
+          <div class="day-cell">
+            <div class="day-name">TER</div>
+            <div class="subject-tag inf">Info — Redes / Nuvem <span class="dur">2.5h</span></div>
+            <div class="subject-tag dir">Dir. Adm. — Princípios <span class="dur">2h</span></div>
+          </div>
+          <div class="day-cell">
+            <div class="day-name reduced">QUA ↓3h</div>
+            <div class="subject-tag dir">Dir. Adm. — Atos Adm. <span class="dur">1.5h</span></div>
+            <div class="subject-tag dir">Dir. Adm. — Serv. Público <span class="dur">1.5h</span></div>
+          </div>
+          <div class="day-cell">
+            <div class="day-name">QUI</div>
+            <div class="subject-tag leg">Lei Drogas 11.343/06 <span class="dur">2.5h</span></div>
+            <div class="subject-tag leg">ECA — Noções <span class="dur">2h</span></div>
+          </div>
+          <div class="day-cell">
+            <div class="day-name">SEX</div>
+            <div class="subject-tag leg">Pacto S. José/Costa Rica <span class="dur">2h</span></div>
+            <div class="subject-tag leg">Reg. Mínimas ONU <span class="dur">2.5h</span></div>
+          </div>
+          <div class="day-cell">
+            <div class="day-name">SÁB</div>
+            <div class="subject-tag rev">Revisão + Questões <span class="dur">2h</span></div>
+            <div class="subject-tag cg">Política Pen. Brasileira <span class="dur">2h</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SEMANA 5 -->
+      <div class="week-card">
+        <div class="week-header">
+          <div class="week-num">SEM 5</div>
+          <div class="week-dates">06 – 12 Abr</div>
+          <div class="week-hours">~30h</div>
+        </div>
+        <div class="week-body">
+          <div class="day-cell">
+            <div class="day-name">DOM</div>
+            <div class="subject-tag lp">LP — Regência verbal/nom. <span class="dur">2h</span></div>
+            <div class="subject-tag lp">LP — Coesão e coerência <span class="dur">2h</span></div>
+          </div>
+          <div class="day-cell">
+            <div class="day-name reduced">SEG ↓3h</div>
+            <div class="subject-tag rl">RL — Análise Combinatória <span class="dur">1.5h</span></div>
+            <div class="subject-tag rl">RL — Probabilidade <span class="dur">1.5h</span></div>
+          </div>
+          <div class="day-cell">
+            <div class="day-name">TER</div>
+            <div class="subject-tag dir">CPP — Provas <span class="dur">2.5h</span></div>
+            <div class="subject-tag dir">CPP — Prisões <span class="dur">2h</span></div>
+          </div>
+          <div class="day-cell">
+            <div class="day-name reduced">QUA ↓3h</div>
+            <div class="subject-tag dir">CPP — Recursos <span class="dur">1.5h</span></div>
+            <div class="subject-tag leg">LEP — Execução <span class="dur">1.5h</span></div>
+          </div>
+          <div class="day-cell">
+            <div class="day-name">QUI</div>
+            <div class="subject-tag leg">LEP — Benefícios <span class="dur">2.5h</span></div>
+            <div class="subject-tag leg">Lei Organ. PP RS <span class="dur">2h</span></div>
+          </div>
+          <div class="day-cell">
+            <div class="day-name">SEX</div>
+            <div class="subject-tag cg">Atualidades Nac/Intern. <span class="dur">2.5h</span></div>
+            <div class="subject-tag cg">Meio Ambiente e CID <span class="dur">2h</span></div>
+          </div>
+          <div class="day-cell">
+            <div class="day-name">SÁB</div>
+            <div class="subject-tag sim">🎯 Simulado Semana 5 <span class="dur">3h</span></div>
+            <div class="subject-tag rev">Correção + Análise <span class="dur">1h</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SEMANA 6 -->
+      <div class="week-card">
+        <div class="week-header">
+          <div class="week-num">SEM 6</div>
+          <div class="week-dates">13 – 19 Abr</div>
+          <div class="week-hours">~28h</div>
+        </div>
+        <div class="week-body">
+          <div class="day-cell">
+            <div class="day-name">DOM</div>
+            <div class="subject-tag lp">LP — Questões Fundatec I <span class="dur">2h</span></div>
+            <div class="subject-tag lp">LP — Questões Fundatec II <span class="dur">2h</span></div>
+          </div>
+          <div class="day-cell">
+            <div class="day-name reduced">SEG ↓3h</div>
+            <div class="subject-tag rl">RL — Exercícios Mix <span class="dur">1.5h</span></div>
+            <div class="subject-tag inf">Info — Questões Mix <span class="dur">1.5h</span></div>
+          </div>
+          <div class="day-cell">
+            <div class="day-name">TER</div>
+            <div class="subject-tag dir">Dir. Const. — Revisão <span class="dur">2.5h</span></div>
+            <div class="subject-tag dir">Dir. Penal — Revisão <span class="dur">2h</span></div>
+          </div>
+          <div class="day-cell">
+            <div class="day-name reduced">QUA ↓3h</div>
+            <div class="subject-tag dir">CPP — Revisão <span class="dur">1.5h</span></div>
+            <div class="subject-tag leg">LEP — Revisão <span class="dur">1.5h</span></div>
+          </div>
+          <div class="day-cell">
+            <div class="day-name">QUI</div>
+            <div class="subject-tag leg">Legislação — Revisão Geral <span class="dur">2.5h</span></div>
+            <div class="subject-tag cg">CG — Revisão <span class="dur">2h</span></div>
+          </div>
+          <div class="day-cell">
+            <div class="day-name">SEX</div>
+            <div class="subject-tag rev">Pontos fracos (análise sim.) <span class="dur">2.5h</span></div>
+            <div class="subject-tag rev">Revisão + Exercícios <span class="dur">2h</span></div>
+          </div>
+          <div class="day-cell">
+            <div class="day-name">SÁB</div>
+            <div class="subject-tag sim">🎯 Simulado Completo <span class="dur">4h</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SEMANA 7 -->
+      <div class="week-card">
+        <div class="week-header">
+          <div class="week-num">SEM 7</div>
+          <div class="week-dates">20 – 26 Abr</div>
+          <div class="week-hours">~30h</div>
+        </div>
+        <div class="week-body">
+          <div class="day-cell">
+            <div class="day-name">DOM</div>
+            <div class="subject-tag lp">LP — Gabaritando banca <span class="dur">2h</span></div>
+            <div class="subject-tag rl">RL — Gabaritando banca <span class="dur">2h</span></div>
+          </div>
+          <div class="day-cell">
+            <div class="day-name reduced">SEG ↓3h</div>
+            <div class="subject-tag inf">Info — Revisão total <span class="dur">1.5h</span></div>
+            <div class="subject-tag dir">Dir. Adm. — Revisão <span class="dur">1.5h</span></div>
+          </div>
+          <div class="day-cell">
+            <div class="day-name">TER</div>
+            <div class="subject-tag dir">CP — Revisão geral <span class="dur">2.5h</span></div>
+            <div class="subject-tag dir">Questões CP Fundatec <span class="dur">2h</span></div>
+          </div>
+          <div class="day-cell">
+            <div class="day-name reduced">QUA ↓3h</div>
+            <div class="subject-tag leg">Leg. Específica — Pontos fracos <span class="dur">1.5h</span></div>
+            <div class="subject-tag leg">Lei Drogas — Revisão <span class="dur">1.5h</span></div>
+          </div>
+          <div class="day-cell">
+            <div class="day-name">QUI</div>
+            <div class="subject-tag cg">Atualidades — Revisão <span class="dur">2.5h</span></div>
+            <div class="subject-tag cg">RS — Economia/Política <span class="dur">2h</span></div>
+          </div>
+          <div class="day-cell">
+            <div class="day-name">SEX</div>
+            <div class="subject-tag rev">Provas anteriores SUSEPE <span class="dur">2.5h</span></div>
+            <div class="subject-tag rev">Análise de erros <span class="dur">2h</span></div>
+          </div>
+          <div class="day-cell">
+            <div class="day-name">SÁB</div>
+            <div class="subject-tag sim">🎯 Simulado Fundatec <span class="dur">3h</span></div>
+            <div class="subject-tag rev">Correção <span class="dur">1h</span></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ==================== MAIO ==================== -->
+  <div class="month-section">
+    <div class="month-title">Maio <small>FASE 3 · REVISÃO FINAL</small></div>
+    <div class="week-grid">
+
+      <!-- SEMANA 8 -->
+      <div class="week-card">
+        <div class="week-header">
+          <div class="week-num">SEM 8</div>
+          <div class="week-dates">27 Abr – 03 Mai</div>
+          <div class="week-hours">~26h</div>
+        </div>
+        <div class="week-body">
+          <div class="day-cell">
+            <div class="day-name">DOM</div>
+            <div class="subject-tag sim">🎯 Simulado Geral <span class="dur">4h</span></div>
+          </div>
+          <div class="day-cell">
+            <div class="day-name reduced">SEG ↓3h</div>
+            <div class="subject-tag lp">LP — Revisão final <span class="dur">3h</span></div>
+          </div>
+          <div class="day-cell">
+            <div class="day-name">TER</div>
+            <div class="subject-tag rl">RL — Revisão final <span class="dur">2.5h</span></div>
+            <div class="subject-tag inf">Info — Revisão final <span class="dur">2h</span></div>
+          </div>
+          <div class="day-cell">
+            <div class="day-name reduced">QUA ↓3h</div>
+            <div class="subject-tag dir">Direito — Flash Cards <span class="dur">3h</span></div>
+          </div>
+          <div class="day-cell">
+            <div class="day-name">QUI</div>
+            <div class="subject-tag leg">Legislação — Flash Cards <span class="dur">2.5h</span></div>
+            <div class="subject-tag cg">CG — Flash Cards <span class="dur">2h</span></div>
+          </div>
+          <div class="day-cell">
+            <div class="day-name">SEX</div>
+            <div class="subject-tag rev">Pontos fracos finais <span class="dur">2.5h</span></div>
+            <div class="subject-tag rev">Revisão geral <span class="dur">2h</span></div>
+          </div>
+          <div class="day-cell">
+            <div class="day-name">SÁB</div>
+            <div class="subject-tag sim">🎯 Simulado Final <span class="dur">4h</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SEMANA 9 -->
+      <div class="week-card">
+        <div class="week-header">
+          <div class="week-num">SEM 9</div>
+          <div class="week-dates">04 – 10 Mai</div>
+          <div class="week-hours">~24h · Ritmo leve</div>
+        </div>
+        <div class="week-body">
+          <div class="day-cell">
+            <div class="day-name">DOM</div>
+            <div class="subject-tag rev">Revisão leve — LP/RL <span class="dur">2h</span></div>
+          </div>
+          <div class="day-cell">
+            <div class="day-name reduced">SEG ↓3h</div>
+            <div class="subject-tag rev">Revisão — Direito <span class="dur">3h</span></div>
+          </div>
+          <div class="day-cell">
+            <div class="day-name">TER</div>
+            <div class="subject-tag rev">Revisão — Legislação <span class="dur">3h</span></div>
+          </div>
+          <div class="day-cell">
+            <div class="day-name reduced">QUA ↓3h</div>
+            <div class="subject-tag rev">Revisão — Info / CG <span class="dur">3h</span></div>
+          </div>
+          <div class="day-cell">
+            <div class="day-name">QUI</div>
+            <div class="subject-tag sim">🎯 Último simulado <span class="dur">4h</span></div>
+          </div>
+          <div class="day-cell">
+            <div class="day-name">SEX</div>
+            <div class="subject-tag rev">Leitura passiva / resumos <span class="dur">2h</span></div>
+          </div>
+          <div class="day-cell">
+            <div class="day-name">SÁB</div>
+            <div class="subject-tag off">🧘 Descanso — prep. mental</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SEMANA PROVA -->
+      <div class="week-card" style="border-color: rgba(201,168,76,0.4);">
+        <div class="week-header" style="background: rgba(201,168,76,0.08);">
+          <div class="week-num" style="color: var(--gold2);">PROVA</div>
+          <div class="week-dates">Semana da Prova · Mai 2026</div>
+          <div class="week-hours" style="color: var(--gold);">⚡ DECISIVO</div>
+        </div>
+        <div class="week-body">
+          <div class="day-cell">
+            <div class="day-name">DOM</div>
+            <div class="subject-tag rev">Revisão bem leve <span class="dur">1h</span></div>
+            <div class="subject-tag off">Descanso</div>
+          </div>
+          <div class="day-cell">
+            <div class="day-name reduced">SEG ↓3h</div>
+            <div class="subject-tag rev">Flash cards rápidos <span class="dur">2h</span></div>
+            <div class="subject-tag off">Sem sobrecarga</div>
+          </div>
+          <div class="day-cell">
+            <div class="day-name">TER</div>
+            <div class="subject-tag rev">Pontos-chave LP+RL <span class="dur">1.5h</span></div>
+            <div class="subject-tag rev">Pontos-chave Direito <span class="dur">1.5h</span></div>
+          </div>
+          <div class="day-cell">
+            <div class="day-name reduced">QUA ↓3h</div>
+            <div class="subject-tag rev">Releitura de legislação <span class="dur">2h</span></div>
+          </div>
+          <div class="day-cell">
+            <div class="day-name">QUI</div>
+            <div class="subject-tag off">🧘 Descanso total</div>
+            <div class="subject-tag off">Dormir cedo</div>
+          </div>
+          <div class="day-cell">
+            <div class="day-name">SEX</div>
+            <div class="subject-tag off">Organizar documentos</div>
+            <div class="subject-tag off">Relaxar / dormir cedo</div>
+          </div>
+          <div class="day-cell">
+            <div class="day-name" style="color: var(--gold); font-weight: 700;">🏆 PROVA</div>
+            <div class="subject-tag sim" style="border-left-color: var(--gold);">DIA DA PROVA <span class="dur">✓</span></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- DISCIPLINAS DETALHAMENTO -->
+  <div class="disc-section">
+    <div class="section-title">Conteúdo por Disciplina</div>
+    <div class="disc-grid">
+
+      <div class="disc-card">
+        <div class="disc-card-header">
+          <div class="disc-icon lp" style="background:rgba(59,130,246,0.15)">📝</div>
+          <div>
+            <div class="disc-name">Língua Portuguesa</div>
+            <div class="disc-qs">20 questões · alta prioridade</div>
+          </div>
+        </div>
+        <ul class="disc-topics">
+          <li>Interpretação e análise de texto</li>
+          <li>Ortografia (Acordo Ortográfico 2009)</li>
+          <li>Morfologia e classes gramaticais</li>
+          <li>Sintaxe: período, concordância</li>
+          <li>Regência verbal e nominal</li>
+          <li>Crase, pronomes, pontuação</li>
+          <li>Semântica: sentido e conotação</li>
+          <li>Redação oficial (Manual)</li>
+        </ul>
+      </div>
+
+      <div class="disc-card">
+        <div class="disc-card-header">
+          <div class="disc-icon rl" style="background:rgba(124,58,237,0.15)">🧮</div>
+          <div>
+            <div class="disc-name">Raciocínio Lógico</div>
+            <div class="disc-qs">10 questões · média prioridade</div>
+          </div>
+        </div>
+        <ul class="disc-topics">
+          <li>Proposições lógicas e tabela-verdade</li>
+          <li>Conectivos (negação, conjunção, disjunção)</li>
+          <li>Implicação e equivalência lógica</li>
+          <li>Silogismo e inferência</li>
+          <li>Sequências e padrões</li>
+          <li>Porcentagem, proporção, razão</li>
+          <li>Análise combinatória básica</li>
+        </ul>
+      </div>
+
+      <div class="disc-card">
+        <div class="disc-card-header">
+          <div class="disc-icon inf" style="background:rgba(13,148,136,0.15)">💻</div>
+          <div>
+            <div class="disc-name">Informática</div>
+            <div class="disc-qs">10 questões · média prioridade</div>
+          </div>
+        </div>
+        <ul class="disc-topics">
+          <li>Windows 10/11 — operações básicas</li>
+          <li>Microsoft Office (Word, Excel, PowerPoint)</li>
+          <li>Internet, e-mail, navegadores</li>
+          <li>Segurança digital: vírus, antivírus, firewall</li>
+          <li>Redes: conceitos, LAN, WAN, TCP/IP</li>
+          <li>Armazenamento em nuvem</li>
+          <li>Backup e boas práticas</li>
+        </ul>
+      </div>
+
+      <div class="disc-card">
+        <div class="disc-card-header">
+          <div class="disc-icon dir" style="background:rgba(220,38,38,0.15)">⚖️</div>
+          <div>
+            <div class="disc-name">Direito</div>
+            <div class="disc-qs">20 questões · alta prioridade</div>
+          </div>
+        </div>
+        <ul class="disc-topics">
+          <li>Direito Constitucional (CF/88 — direitos, org. Estado)</li>
+          <li>Direito Penal — princípios, fato típico</li>
+          <li>CP — crimes em espécie relevantes ao cargo</li>
+          <li>Código de Processo Penal (CPP)</li>
+          <li>Direito Administrativo — atos, serv. público</li>
+          <li>Segurança Pública (art. 144 CF)</li>
+        </ul>
+      </div>
+
+      <div class="disc-card">
+        <div class="disc-card-header">
+          <div class="disc-icon leg" style="background:rgba(201,168,76,0.15)">📜</div>
+          <div>
+            <div class="disc-name">Legislação Específica</div>
+            <div class="disc-qs">10 questões · alta prioridade</div>
+          </div>
+        </div>
+        <ul class="disc-topics">
+          <li>Lei de Execução Penal (LEP 7.210/84)</li>
+          <li>Regimento Disciplinar Penitenciário RS</li>
+          <li>Constituição RS — Segurança Pública</li>
+          <li>Lei de Drogas 11.343/2006</li>
+          <li>Pacto de São José da Costa Rica</li>
+          <li>Regras Mínimas ONU (Regras de Mandela)</li>
+          <li>Declaração Universal Direitos Humanos</li>
+          <li>Estatuto da Polícia Penal (LC 16.449/2025)</li>
+        </ul>
+      </div>
+
+      <div class="disc-card">
+        <div class="disc-card-header">
+          <div class="disc-icon cg" style="background:rgba(22,163,74,0.15)">🌐</div>
+          <div>
+            <div class="disc-name">Conhecimentos Gerais</div>
+            <div class="disc-qs">10 questões · média prioridade</div>
+          </div>
+        </div>
+        <ul class="disc-topics">
+          <li>Atualidades nacionais e internacionais</li>
+          <li>Fatos relevantes dos últimos 6 meses</li>
+          <li>História e Geografia do RS</li>
+          <li>Política, economia e sociedade RS/BR</li>
+          <li>Meio ambiente e sustentabilidade</li>
+          <li>Ciência e tecnologia</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- DICAS -->
+  <div class="tips">
+    <h3>Estratégia de Estudo · Banca Fundatec</h3>
+    <div class="tips-grid">
+      <div class="tip-item">
+        <span class="tip-icon">🎯</span>
+        <div><strong style="color:var(--text)">Priorize LP e Direito</strong> — juntas somam 40 das 80 questões. São o divisor entre aprovados e reprovados.</div>
+      </div>
+      <div class="tip-item">
+        <span class="tip-icon">📌</span>
+        <div><strong style="color:var(--text)">A LEP é sagrada</strong> — a Fundatec cobra muito a Lei 7.210/84 e o Regimento Disciplinar Penitenciário do RS.</div>
+      </div>
+      <div class="tip-item">
+        <span class="tip-icon">🔄</span>
+        <div><strong style="color:var(--text)">Resolva provas antigas da Fundatec</strong> — o estilo se repete. Foque nos editais de PP de outros estados com mesma banca.</div>
+      </div>
+      <div class="tip-item">
+        <span class="tip-icon">📰</span>
+        <div><strong style="color:var(--text)">Atualidades são pontos fáceis</strong> — leia diariamente uma fonte de notícias RS/BR. 10 questões "de graça" para quem se mantém informado.</div>
+      </div>
+      <div class="tip-item">
+        <span class="tip-icon">⚠️</span>
+        <div><strong style="color:var(--text)">Acompanhe o edital</strong> — previsto para março/2026. Ajuste este cronograma assim que sair o conteúdo programático oficial.</div>
+      </div>
+      <div class="tip-item">
+        <span class="tip-icon">🏋️</span>
+        <div><strong style="color:var(--text)">Não esqueça o TAF</strong> — corrida 2.400m (masc.) / 2.000m (fem.) em 12 min. + 30 abdominais + 15 flexões. Treine paralelamente!</div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    POLÍCIA PENAL RS · FUNDATEC 2026 · CRONOGRAMA BASEADO NO ÚLTIMO EDITAL (2022)
+    <br>Atualizar assim que edital oficial for publicado · Bons estudos 🎯
+  </footer>
+
+</div>
+</body>
+</html>
